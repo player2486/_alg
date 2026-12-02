@@ -49,7 +49,11 @@ minilib 的設計重點是「小而可審計」：
 
 ## 4. minilib 證明例子拆解
 
-> 另附可檢查的 Lean 4 範例檔：[`Examples.lean`](./Examples.lean)。若環境已安裝 Lean 4，可用 `lean Examples.lean` 檢查。
+> 另附 Python 版範例，放在 [`examples/`](./examples/)：
+> `01_imp_trans.py`、`02_by_contra.py`、`03_peano_induction.py`、
+> `04_and_comm.py`、`05_demorgan_or.py`、`06_not_forall.py`、`07_zero_add.py`。
+> 這些檔案用函數與型別註解示意 Lean 的資料流，可直接用 `python 01_imp_trans.py` 執行。
+> 注意：Python 版是教學示意，不是形式證明；真正的檢查仍以 Lean kernel 為準，Lean 原始碼放在各檔的 docstring 中。
 
 ### 例 1：`imp_trans` —— 蘊含的傳遞就是函數組合
 
@@ -217,7 +221,84 @@ AI 在這次學習中有幫助，但不能取代 Lean kernel：
 2. **Mathlib/Lean 生態**：minilib 適合理解原理，實際大型形式化會大量使用 Mathlib 的型別類別與 lemma。
 3. **公理敏感度**：之後看到證明應養成習慣檢查 `#print axioms`，確認沒有 `sorry` 或意外依賴。
 
-## 8. 參考資料
+## 8. 範例執行結果
+
+以下為在 `HW13/examples` 目錄實際執行各 Python 檔案的輸出（Python 版為教學示意，不是形式證明）。
+
+### `01_imp_trans.py`
+
+```text
+$ python 01_imp_trans.py
+h(3) = 8 （預期 8）
+```
+
+### `02_by_contra.py`
+
+```text
+$ python 02_by_contra.py
+p=True  -> True
+p=False -> 得到矛盾： p 與 ¬p 同時成立
+```
+
+### `03_peano_induction.py`
+
+```text
+$ python 03_peano_induction.py
+P(0): 0 + 0 = 0
+P(1): 0 + 1 = 1（由 0 + 0 = 0 推得）
+P(2): 0 + 2 = 2（由 0 + 1 = 1（由 0 + 0 = 0 推得） 推得）
+P(3): 0 + 3 = 3（由 0 + 2 = 2（由 0 + 1 = 1（由 0 + 0 = 0 推得） 推得） 推得）
+P(4): 0 + 4 = 4（由 0 + 3 = 3（由 0 + 2 = 2（由 0 + 1 = 1（由 0 + 0 = 0 推得） 推得） 推得） 推得）
+P(5): 0 + 5 = 5（由 0 + 4 = 4（由 0 + 3 = 3（由 0 + 2 = 2（由 0 + 1 = 1（由 0 + 0 = 0 推得） 推得） 推得） 推得） 推得）
+數值檢查：0 + n == n 對 n = 0..5 成立
+```
+
+### `04_and_comm.py`
+
+```text
+$ python 04_and_comm.py
+原本： ('p 的證明', 'q 的證明')
+交換： ('q 的證明', 'p 的證明')
+```
+
+### `05_demorgan_or.py`
+
+```text
+$ python 05_demorgan_or.py
+得到矛盾： ¬p：p 的證明
+得到矛盾： ¬q：q 的證明
+```
+
+### `06_not_forall.py`
+
+```text
+$ python 06_not_forall.py
+domain = [1, 2, 3, 4]
+p(x) = x 是偶數
+¬∀x p(x) = True
+∃x ¬p(x) 的見證 = 1
+兩者等價： True
+
+domain = [2, 4, 6]
+¬∀x p(x) = False
+∃x ¬p(x) 的見證 = None
+兩者等價： True
+```
+
+### `07_zero_add.py`
+
+```text
+$ python 07_zero_add.py
+base: 0 + 0 = 0
+step: 0 + 1 = 1（由 base: 0 + 0 = 0 推得）
+step: 0 + 2 = 2（由 step: 0 + 1 = 1（由 base: 0 + 0 = 0 推得） 推得）
+step: 0 + 3 = 3（由 step: 0 + 2 = 2（由 step: 0 + 1 = 1（由 base: 0 + 0 = 0 推得） 推得） 推得）
+step: 0 + 4 = 4（由 step: 0 + 3 = 3（由 step: 0 + 2 = 2（由 step: 0 + 1 = 1（由 base: 0 + 0 = 0 推得） 推得） 推得） 推得）
+step: 0 + 5 = 5（由 step: 0 + 4 = 4（由 step: 0 + 3 = 3（由 step: 0 + 2 = 2（由 step: 0 + 1 = 1（由 base: 0 + 0 = 0 推得） 推得） 推得） 推得） 推得）
+數值檢查通過：0 + n == n 對 n = 0..5 成立
+```
+
+## 9. 參考資料
 
 1. ccc-lean, *lean-minilib*. <https://github.com/ccc-lean/lean-minilib/>
 2. ccc-lean, *Minilib / Logic.lean 互動式逐行註解*. <https://ccc-lean.github.io/lean-minilib-books/book/html/Logic.html>
