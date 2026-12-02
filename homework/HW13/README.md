@@ -297,11 +297,3 @@ step: 0 + 4 = 4（由 step: 0 + 3 = 3（由 step: 0 + 2 = 2（由 step: 0 + 1 = 
 step: 0 + 5 = 5（由 step: 0 + 4 = 4（由 step: 0 + 3 = 3（由 step: 0 + 2 = 2（由 step: 0 + 1 = 1（由 base: 0 + 0 = 0 推得） 推得） 推得） 推得） 推得）
 數值檢查通過：0 + n == n 對 n = 0..5 成立
 ```
-
-## 9. 參考資料
-
-1. ccc-lean, *lean-minilib*. <https://github.com/ccc-lean/lean-minilib/>
-2. ccc-lean, *Minilib / Logic.lean 互動式逐行註解*. <https://ccc-lean.github.io/lean-minilib-books/book/html/Logic.html>
-3. Lean Prover, *Manual Installation*. <https://lean-lang.org/install/manual/>
-4. 陳鍾誠, *用 Lean 學 AI 數學證明*. <https://cccbook.github.io/cccbook2026/%E9%9B%BB%E8%85%A6/%E6%95%B8%E5%AD%B8/%E7%94%A8Lean%E5%AD%B8AI%E6%95%B8%E5%AD%B8%E8%AD%89%E6%98%8E/>
-5. 陳鍾誠, *用 Lean 學數學*. <https://cccbook.github.io/cccbook2026/%E9%9B%BB%E8%85%A6/%E6%95%B8%E5%AD%B8/%E7%94%A8Lean%E5%AD%B8%E6%95%B8%E5%AD%B8/>
