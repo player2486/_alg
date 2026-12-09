@@ -1,0 +1,6 @@
+name = "hw14"
+version = "0.1.0"
+defaultTargets = ["LambdaCalculus"]
+
+[[lean_lib]]
+name = "LambdaCalculus"
